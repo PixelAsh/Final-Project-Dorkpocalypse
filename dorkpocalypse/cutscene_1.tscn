@@ -1,0 +1,161 @@
+[gd_scene load_steps=10 format=3 uid="uid://b4sry2ig0g31m"]
+
+[ext_resource type="Script" uid="uid://bxxd5rbbs3l5y" path="res://cutscene_1.gd" id="1_h7odg"]
+[ext_resource type="Texture2D" uid="uid://nakdt8ynrhri" path="res://dorkcutscene.png" id="1_j4t4p"]
+[ext_resource type="Texture2D" uid="uid://bcpvwiq87fhrk" path="res://zombcutscene.png" id="1_mi757"]
+[ext_resource type="FontFile" uid="uid://c5r24htqyevcv" path="res://HelpMe.ttf" id="2_2v4au"]
+[ext_resource type="AudioStream" uid="uid://clbyfne5q307e" path="res://death.mp3" id="5_smej3"]
+
+[sub_resource type="Animation" id="Animation_2v4au"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HBoxContainer/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["A zombie outbreak has occured in Sinkville..."]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Zombcutscene:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Dorkcutscene:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(579, 851)]
+}
+
+[sub_resource type="Animation" id="Animation_mi757"]
+resource_name = "cutscene"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HBoxContainer/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 4),
+"transitions": PackedFloat32Array(1, 0.1894645, 1),
+"update": 1,
+"values": ["A zombie outbreak has occured in Sinkville...", "There is but one survivor...", "You."]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Zombcutscene:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(3, 3.01),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Dorkcutscene:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(3, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(579, 851), Vector2(579, 444)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j4t4p"]
+_data = {
+&"RESET": SubResource("Animation_2v4au"),
+&"cutscene": SubResource("Animation_mi757")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_j4t4p"]
+font = ExtResource("2_2v4au")
+font_size = 38
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 9
+shadow_color = Color(0, 0, 0, 0.6862745)
+shadow_offset = Vector2(2.45, 2.5)
+
+[node name="Cutscene 1" type="Node2D"]
+script = ExtResource("1_h7odg")
+
+[node name="Dorkcutscene" type="Sprite2D" parent="."]
+position = Vector2(579, 851)
+texture = ExtResource("1_j4t4p")
+
+[node name="Zombcutscene" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+texture = ExtResource("1_mi757")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_j4t4p")
+}
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+offset_top = 558.0
+offset_right = 1152.0
+offset_bottom = 648.0
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+text = "A zombie outbreak has occured in Sinkville..."
+label_settings = SubResource("LabelSettings_j4t4p")
+horizontal_alignment = 1
+
+[node name="Death" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_smej3")
+volume_db = -3.019

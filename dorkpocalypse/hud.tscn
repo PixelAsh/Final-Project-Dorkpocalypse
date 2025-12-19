@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=3 uid="uid://bdrotfj7onljt"]
+
+[ext_resource type="FontFile" uid="uid://c5r24htqyevcv" path="res://HelpMe.ttf" id="1_37p78"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_64ctp"]
+font = ExtResource("1_37p78")
+font_size = 40
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.5921569)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8sq4i"]
+font = ExtResource("1_37p78")
+font_size = 60
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.5921569)
+
+[sub_resource type="LabelSettings" id="LabelSettings_37p78"]
+font = ExtResource("1_37p78")
+font_size = 76
+shadow_size = 7
+shadow_color = Color(0, 0, 0, 0.69803923)
+
+[node name="CanvasLayer" type="CanvasLayer"]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+texture_filter = 5
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -179.5
+offset_right = 179.5
+offset_bottom = 70.0
+grow_horizontal = 2
+
+[node name="HPText" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Health"
+label_settings = SubResource("LabelSettings_64ctp")
+
+[node name="HPLabel" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "100"
+label_settings = SubResource("LabelSettings_8sq4i")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+
+[node name="NewWave" type="Label" parent="HBoxContainer2"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_37p78")

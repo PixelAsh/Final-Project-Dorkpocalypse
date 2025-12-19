@@ -1,0 +1,58 @@
+[gd_scene load_steps=6 format=3 uid="uid://cvxsnqdua0s7i"]
+
+[ext_resource type="Script" uid="uid://x0813j63ukt4" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://qv077cax2ing" path="res://bubplaceholder.png" id="2_onrkg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4flbx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_onrkg")
+}],
+"loop": true,
+"name": &"block",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_onrkg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_onrkg")
+}],
+"loop": true,
+"name": &"melee",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
+size = Vector2(13.114754, 16.393442)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onrkg"]
+radius = 13.0
+height = 56.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_4flbx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.01, 0.01)
+sprite_frames = SubResource("SpriteFrames_4flbx")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3.72, 3.72)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2.9999998, -4.7683716e-07)
+scale = Vector2(2.44, 2.44)
+shape = SubResource("RectangleShape2D_sh265")
+
+[node name="Shield Collision" type="CollisionShape2D" parent="."]
+position = Vector2(19, -1)
+shape = SubResource("CapsuleShape2D_onrkg")
+disabled = true
